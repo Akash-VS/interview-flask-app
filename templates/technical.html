@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Round 4 | Technical Interview{% endblock %}
+
+{% block content %}
+<section class="tech-container reveal">
+
+  <div class="tech-header">
+    <div>
+      <h2>Round 4: Technical Interview</h2>
+      <p>AI Voice-Based Technical Evaluation</p>
+    </div>
+    <div class="tech-timer">
+      ⏱ <span id="timer">10:00</span>
+    </div>
+  </div>
+
+  <div class="ai-question-card">
+    <span class="ai-badge">AI Interviewer</span>
+    <p id="ai-question">
+      {{ questions[0]["question"] if questions else "Loading..." }}
+    </p>
+  </div>
+
+  <div class="answer-section">
+    <textarea id="user-answer" placeholder="Type your answer here..." rows="4"></textarea>
+
+    <div class="answer-actions">
+      <button class="cta-btn ghost" onclick="startSpeaking()">🎤 Speak</button>
+      <button class="cta-btn primary" onclick="submitAnswer()">Send</button>
+    </div>
+  </div>
+
+  <div class="tech-progress">
+    Question <span id="q-index">1</span> of 5
+  </div>
+
+</section>
+
+<!-- ✅ THIS IS CRITICAL -->
+<script src="{{ url_for('static', filename='js/technical.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Resume | AI-ASSISTANCE</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<div class="page-frame"></div>
+
+<div class="form-container reveal">
+  <h2>Start Interview</h2>
+  <p class="subtitle">Upload resume & choose your domain</p>
+
+  <form method="POST" enctype="multipart/form-data">
+    <input type="file" name="resume" required>
+
+    <select name="domain" required>
+      <option value="CSE">Computer Science (CSE)</option>
+      <option value="ML">Machine Learning</option>
+      <option value="DS">Data Science</option>
+    </select>
+
+    <button class="enter-btn" type="submit">Begin Interview</button>
+  </form>
+</div>
+<script src="/static/js/script.js"></script>
+</body>
+</html>

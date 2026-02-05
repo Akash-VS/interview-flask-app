@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Round 2 | Aptitude Test{% endblock %}
+
+{% block content %}
+
+<section class="exam-container reveal">
+
+  <!-- HEADER -->
+  <div class="exam-header">
+    <h2>Round 2: Aptitude Test</h2>
+  </div>
+
+  <!-- FIXED TIMER -->
+  <div id="timer-box">
+    ⏱ Time Left: <span id="timer">10:00</span>
+  </div>
+
+  <!-- QUESTION FORM -->
+  <form method="POST"
+        action="{{ url_for('round2_submit') }}"
+        id="quizForm">
+
+    {% for q in questions %}
+      <div class="question-card">
+
+        <p class="question-text">
+          {{ loop.index }}. {{ q.question }}
+        </p>
+
+        {% for opt in q.options %}
+          <label class="option">
+            <input type="radio"
+                   name="q_{{ q.id }}"
+                   value="{{ opt }}"
+                   {% if loop.first %}required{% endif %}>
+            <span class="option-text">{{ opt }}</span>
+          </label>
+        {% endfor %}
+
+      </div>
+    {% endfor %}
+
+    <!-- SUBMIT -->
+    <div class="submit-area">
+      <button type="submit" class="cta-btn primary">
+        Submit Test
+      </button>
+    </div>
+
+  </form>
+
+</section>
+
+<!-- TIMER SCRIPT -->
+ <script src="/static/js/timer.js"></script>
+<script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+
+{% endblock %}

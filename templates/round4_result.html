@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Round 4 Result | Technical Interview{% endblock %}
+
+{% block content %}
+<section class="glass-section reveal" style="max-width:900px;margin:auto;">
+
+  <h2 style="text-align:center;">Round 4: Technical Interview Result</h2>
+  <p style="text-align:center;color:#666;">
+    AI Evaluation Summary
+  </p>
+
+  <!-- SCORE -->
+  <div style="display:flex;gap:20px;justify-content:center;margin-top:30px;">
+    <div class="result-card">
+      <h4>Score</h4>
+      <p>{{ score }} / {{ total }}</p>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  {% if score >= (total * 0.6) %}
+    <div class="result-status success">
+      🎉 Congratulations! You cleared the Technical Interview
+    </div>
+  {% else %}
+    <div class="result-status danger">
+      ❌ You did not clear the Technical Interview
+    </div>
+  {% endif %}
+
+  <div class="cta-center" style="margin-top:40px;">
+  <button
+  class="cta-btn primary"
+  onclick="window.location.href='{{ url_for('hr_interview') }}'">
+  Proceed to HR Interview
+</button>
+</div>
+
+  
+
+</section>
+{% endblock %}

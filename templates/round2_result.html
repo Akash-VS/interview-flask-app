@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Round 2 Result | PolarMind AI{% endblock %}
+
+{% block content %}
+<section class="glass-section reveal">
+
+  <h2>Round 2: Aptitude Test Result</h2>
+
+  {% set percent = (score / total * 100) if total > 0 else 0 %}
+
+  <!-- SCORE -->
+  <div class="score-box">
+    <div class="score-text">{{ score }} / {{ total }}</div>
+    <div class="progress">
+      <div class="progress-fill" style="width: {{ percent }}%;"></div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  {% if score >= pass_mark %}
+    <div class="badge-row">
+      <span class="badge success">Qualified</span>
+      <span class="badge">Proceeding to Group Discussion</span>
+    </div>
+
+    <div class="cta-center">
+      <button class="cta-btn primary"
+              onclick="window.location.href='{{ url_for('gd') }}'">
+        Continue to Round 3 →
+      </button>
+    </div>
+  {% else %}
+    <div class="badge-row">
+      <span class="badge danger">Not Qualified</span>
+    </div>
+
+    <p style="margin-top: 20px;">
+      You did not clear the aptitude round.  
+      Practice more and try again 💪
+    </p>
+
+    <div class="cta-center">
+      <button class="cta-btn"
+              onclick="window.location.href='{{ url_for('round2') }}'">
+        Retry Aptitude Test
+      </button>
+    </div>
+  {% endif %}
+
+</section>
+{% endblock %}

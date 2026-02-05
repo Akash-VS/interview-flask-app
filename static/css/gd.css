@@ -1,0 +1,112 @@
+/* -------- GLOBAL OVERRIDE -------- */
+.no-bubbles::before,
+.no-bubbles::after {
+  display: none !important;
+  animation: none !important;
+}
+
+/* -------- GD CONTAINER -------- */
+.gd-container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* -------- HEADER -------- */
+.gd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.gd-header h2 {
+  font-size: 28px;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+}
+
+.gd-timer {
+  background: #111;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  z-index: 999;
+}
+
+/* -------- TOPIC CARD -------- */
+.gd-topic-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.topic-badge {
+  display: inline-block;
+  background: #eee;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.gd-topic-card h3 {
+  margin: 10px 0;
+}
+
+/* -------- CHAT -------- */
+.gd-chat {
+  background: #fff;
+  height: 300px;
+  border-radius: 16px;
+  padding: 20px;
+  overflow-y: auto;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+.chat-msg {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.chat-msg.ai {
+  color: #444;
+}
+
+.chat-msg.user {
+  text-align: right;
+  color: #0a66c2;
+}
+
+/* -------- CONTROLS -------- */
+.gd-controls {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.speak-btn {
+  background: #000;
+  color: #fff;
+  border-radius: 30px;
+  padding: 14px 22px;
+  font-size: 16px;
+}
+
+#textInput {
+  flex: 1;
+  padding: 14px;
+  border-radius: 30px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+}

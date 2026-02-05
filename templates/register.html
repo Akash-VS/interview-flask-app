@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account | PolarMind AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- Snow + Frame -->
+<canvas id="snow"></canvas>
+<div class="page-frame"></div>
+
+<!-- REGISTER CARD -->
+<div class="form-container reveal register-card">
+  <h2>Create Account</h2>
+  <p class="subtitle">Begin your AI-powered interview journey</p>
+
+  <form method="POST" id="registerForm">
+    <input type="text" name="username" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email Address" required>
+    <input type="password" name="password" id="password"
+           placeholder="Create Password" required>
+
+    <div class="password-hint" id="passwordHint">
+      Use at least 6 characters
+    </div>
+
+    <button type="submit" class="enter-btn cta-btn">
+      ✨ Create Account
+    </button>
+  </form>
+
+  <div class="link-text">
+    Already have an account?
+    <a href="{{ url_for('login') }}">Login</a>
+  </div>
+</div>
+
+<!-- JS -->
+ <script src="/static/js/script.js"></script>
+ <script src="/static/js/script.js"></script>
+
+</body>
+</html>

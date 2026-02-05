@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Round 3 | Group Discussion{% endblock %}
+
+{% block content %}
+
+<section class="gd-container reveal">
+
+  <!-- HEADER -->
+  <div class="gd-header">
+    <h2>Round 3: Group Discussion</h2>
+    <div class="gd-timer">
+      ⏱ Time Left: <span id="timer">08:00</span>
+    </div>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div class="gd-chat" id="chat-box">
+    <p><strong>AI HR:</strong> Welcome everyone. Topic: “AI in Education”. Start the discussion.</p>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="gd-actions">
+    <button class="cta-btn primary" onclick="startSpeaking()">
+      🎤 Speak Now
+    </button>
+  </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/gd.js') }}"></script>
+
+{% endblock %}

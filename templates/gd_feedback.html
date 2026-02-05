@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}GD Feedback | PolarMind AI{% endblock %}
+
+{% block content %}
+
+<section class="gd-feedback-container reveal">
+
+  <h2 class="gd-title">Group Discussion Feedback</h2>
+  <p class="gd-subtitle">AI HR Evaluation Summary</p>
+
+  <!-- METRICS -->
+  <div class="gd-metrics">
+    <div class="metric-card">
+      <h4>Participation</h4>
+      <p>{{ feedback.participation }}</p>
+    </div>
+
+    <div class="metric-card">
+      <h4>Clarity</h4>
+      <p>{{ feedback.clarity }}</p>
+    </div>
+
+    <div class="metric-card">
+      <h4>Confidence</h4>
+      <p>{{ feedback.confidence }}</p>
+    </div>
+  </div>
+
+  <!-- VERDICT -->
+  {% if feedback.verdict == "Selected" %}
+    <div class="gd-verdict success">
+      ✅ Selected
+    </div>
+
+    <!-- CONGRATS MESSAGE -->
+    <p class="gd-congrats">
+      🎉 <strong>Congratulations!</strong> You have successfully cleared the Group Discussion round.
+      <br>
+      You may now proceed to the Technical Interview.
+    </p>
+
+    <!-- NEXT ROUND BUTTON -->
+    <div class="gd-actions">
+      <button class="cta-btn primary"
+        onclick="window.location.href='{{ url_for('technical') }}'"
+
+        Proceed to Technical Interview →
+      </button>
+    </div>
+
+  {% else %}
+    <div class="gd-verdict fail">
+      ❌ Needs Improvement
+    </div>
+
+    <p class="gd-congrats">
+      Thank you for participating. Work on clarity and confidence to improve your performance.
+    </p>
+
+    <div class="gd-actions">
+      <button class="cta-btn"
+              onclick="window.location.href='{{ url_for('gd') }}'">
+        Retry Group Discussion
+      </button>
+    </div>
+  {% endif %}
+
+</section>
+
+{% endblock %}

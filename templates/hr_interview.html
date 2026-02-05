@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}HR Interview{% endblock %}
+
+{% block content %}
+<section class="tech-container reveal">
+
+  <div class="tech-header">
+    <h2>Round 5: HR Interview</h2>
+    <p>AI Personal Interview</p>
+  </div>
+
+  <div class="ai-question-card">
+    <span class="ai-badge">AI HR</span>
+    <p id="ai-question">{{ question }}</p>
+  </div>
+
+  <div class="answer-section">
+    <textarea id="user-answer" placeholder="Answer here..."></textarea>
+
+    <div class="answer-actions">
+      <button class="cta-btn ghost" onclick="startSpeaking()">🎤 Speak</button>
+      <button class="cta-btn primary" onclick="sendAnswer()">Send</button>
+    </div>
+  </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/hr.js') }}"></script>
+{% endblock %}

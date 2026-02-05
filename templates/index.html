@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Global CSS -->
+  <link rel="stylesheet" href="/static/css/style.css">
+
+  <!-- ✅ LOTTIE LIBRARY (REQUIRED) -->
+  <script src="https://unpkg.com/lottie-web@5.12.2/build/player/lottie.min.js"></script>
+</head>
+<body>
+
+<!-- Heavy Snow Canvas -->
+<canvas id="snow"></canvas>
+
+<!-- Black Edge Frame -->
+<div class="page-frame"></div>
+
+<!-- HERO -->
+<section class="hero reveal">
+  <h1>AI ASSISTANT FOR INTERVIEW</h1>
+  <p>AI-Powered Interview Guidance & Mock Interview Platform</p>
+
+  <!-- AI Animation -->
+  <div id="hero-animation"></div>
+
+  <span class="scroll-hint">Scroll ↓</span>
+</section>
+
+<!-- ABOUT -->
+<section class="glass-section reveal">
+  <h2>What is AI-ASSISTANT?</h2>
+  <p>
+    It helps students prepare for real-world interviews by
+    analyzing resumes, identifying strengths & weaknesses, and
+    conducting AI-driven HR and technical mock interviews with
+    realistic voice interaction.
+  </p>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="glass-card reveal">
+    <h3>📄 Resume Intelligence</h3>
+    <p>AI reviews your resume, scores it, and highlights improvement areas.</p>
+  </div>
+
+  <div class="glass-card reveal">
+    <h3>🎤 Voice-Based Interviews</h3>
+    <p>Experience realistic HR and technical interviews with AI voice.</p>
+  </div>
+
+  <div class="glass-card reveal">
+    <h3>📊 Performance Feedback</h3>
+    <p>Get confidence score, technical insights, and improvement tips.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="glass-section reveal how-it-works">
+  <div class="how-content">
+
+    <!-- LEFT: TEXT -->
+    <div class="how-text">
+      <h2>How It Works</h2>
+      <ol>
+        <li>Upload your resume</li>
+        <li>Select interview domain</li>
+        <li>Attend AI-powered mock interview</li>
+        <li>Receive detailed feedback & score</li>
+      </ol>
+    </div>
+
+    <!-- RIGHT: ANIMATION -->
+    <div class="how-animation">
+      <div id="how-animation-lottie"></div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FINAL CTA -->
+<!-- FINAL CTA -->
+<section class="final reveal final-split">
+
+  <!-- LEFT CONTENT -->
+  <div class="final-text">
+    <h2>Ready to Start Your Interview Journey?</h2>
+
+    <div class="cta-group">
+      <button class="cta-btn primary"
+              onclick="window.location.href='{{ url_for('login') }}'">
+        🚀 Start Application
+      </button>
+
+      <button class="cta-btn secondary"
+              onclick="window.location.href='{{ url_for('register') }}'">
+        ✨ Create Account
+      </button>
+    </div>
+  </div>
+
+  <!-- RIGHT ANIMATION -->
+  <div class="final-gif" id="final-animation"></div>
+
+</section>
+
+
+<!-- AI Animation Init -->
+<script>
+  lottie.loadAnimation({
+    container: document.getElementById("hero-animation"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "{{ url_for('static', filename='animations/Handscroll.json') }}"
+  });
+</script>
+<script>
+  
+
+  // FINAL CTA animation (NEW)
+  lottie.loadAnimation({
+    container: document.getElementById("final-animation"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "{{ url_for('static', filename='animations/Video call.json') }}"
+  });
+</script>
+<script>
+  lottie.loadAnimation({
+    container: document.getElementById("how-animation-lottie"),
+    renderer: "svg",
+    loop: true,
+    autoplay: true,
+    path: "{{ url_for('static', filename='animations/Emoji.json') }}"
+  });
+</script>
+
+
+<!-- Global JS -->
+<script src="/static/js/script.js"></script>
+
+<div id="cursor-glow"></div>
+
+</body>
+</html>

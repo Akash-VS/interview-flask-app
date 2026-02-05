@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Round 1 Result | PolarMind AI{% endblock %}
+
+{% block content %}
+
+<section class="glass-section reveal">
+
+  <h2>Round 1: Resume Screening</h2>
+
+  <!-- SCORE -->
+  <div class="score-box">
+    <div class="score-text">{{ result.score }} / 100</div>
+    <div class="progress">
+      <div class="progress-fill" style="width: {{ result.score }}%;"></div>
+    </div>
+  </div>
+
+  <!-- BADGES -->
+  <div class="badge-row">
+    <span class="badge">Background: {{ result.background }}</span>
+    <span class="badge success">{{ result.status }}</span>
+  </div>
+
+  <p><strong>Selected Domain:</strong> {{ domain }}</p>
+
+  <!-- SKILLS -->
+  <h3>Skills Detected</h3>
+  <div class="skills-grid">
+    {% for skill in result.skills %}
+      <span class="skill-pill">{{ skill }}</span>
+    {% endfor %}
+  </div>
+
+  <!-- CTA (ONLY ONE BUTTON) -->
+  <div class="cta-center">
+    <button class="cta-btn primary"
+            onclick="window.location.href='{{ url_for('round2') }}'">
+      Continue to Round 2 →
+    </button>
+  </div>
+
+</section>
+
+{% endblock %}

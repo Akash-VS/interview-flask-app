@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Round 3 | Group Discussion{% endblock %}
+
+{% block content %}
+
+<section class="gd-container reveal">
+
+  <!-- HEADER -->
+  <div class="gd-header">
+    <h2>Round 3: Group Discussion</h2>
+    <p>AI-Moderated Voice & Text Discussion</p>
+
+    <div class="gd-timer">
+      ⏱ <span id="timer">08:00</span>
+    </div>
+  </div>
+
+  <!-- TOPIC -->
+  <div class="gd-topic-card">
+    <span class="gd-badge">Discussion Topic</span>
+    <h3>Impact of Artificial Intelligence on Jobs</h3>
+    <p>
+      Share your thoughts. AI HR will evaluate clarity, confidence, and participation.
+    </p>
+  </div>
+
+  <!-- CHAT BOX -->
+  <div class="gd-chat-box" id="chat-box">
+    <div class="msg ai">
+      <strong>AI HR:</strong> Welcome everyone. You may start the discussion.
+    </div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="gd-input-area">
+    <input type="text"
+           id="userInput"
+           placeholder="Type your opinion here..."
+           autocomplete="off">
+
+    <button class="cta-btn primary" onclick="sendMessage()">
+      Send
+    </button>
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="gd-actions">
+    <button class="cta-btn" onclick="window.location.href='/gd_feedback'">
+      End GD
+    </button>
+  </div>
+
+</section>
+
+<script src="{{ url_for('static', filename='js/gd.js') }}"></script>
+
+{% endblock %}

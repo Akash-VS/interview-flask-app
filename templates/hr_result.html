@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}HR Interview Result{% endblock %}
+
+{% block content %}
+<section class="result-container reveal">
+
+  <h2 class="result-title">HR Interview Result</h2>
+  <p class="result-subtitle">AI HR Evaluation Summary</p>
+
+  <!-- SCORE CARD -->
+  <div class="score-card">
+    <h3>Score</h3>
+    <p class="score">{{ score }} / {{ total }}</p>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="feedback-grid">
+    <div class="feedback-box">
+      <span>Communication</span>
+      <strong>{{ feedback.communication }}</strong>
+    </div>
+    <div class="feedback-box">
+      <span>Confidence</span>
+      <strong>{{ feedback.confidence }}</strong>
+    </div>
+    <div class="feedback-box">
+      <span>Attitude</span>
+      <strong>{{ feedback.attitude }}</strong>
+    </div>
+  </div>
+
+  <!-- VERDICT -->
+  {% if feedback.verdict == "Selected" %}
+    <div class="verdict success">
+      🎉 Congratulations! You are Selected
+    </div>
+  {% else %}
+    <div class="verdict fail">
+      ❌ HR Round Not Cleared
+    </div>
+  {% endif %}
+
+  <!-- ACTION -->
+  <div class="result-actions">
+    <button class="cta-btn primary"
+      onclick="window.location.href='/'">
+      Finish Interview
+    </button>
+  </div>
+
+</section>
+{% endblock %}
